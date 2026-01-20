@@ -1,0 +1,2335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ennovatio54 | The Healthcare Systems Institution</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <style>
+      /* ========================================= */
+      /* 1. CORE DESIGN SYSTEM & RESET */
+      /* ========================================= */
+      :root {
+        --bg-void: #050505;
+        --bg-dim: #0a0a0a;
+        --text-main: #eaeaea;
+        --text-muted: #888888;
+        --accent: #ff3333;
+        --border: #222;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--bg-void);
+        color: var(--text-main);
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+        line-height: 1.6;
+        width: 100%;
+      }
+
+      .container {
+        padding: 0 5vw;
+        max-width: 1400px;
+        margin: 0 auto;
+        width: 100%;
+        position: relative;
+        z-index: 2;
+      }
+
+      img,
+      svg {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* TYPOGRAPHY UTILS */
+      .t-label {
+        color: #888;
+        margin-bottom: 20px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.85rem;
+      }
+      .status-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        border-radius: 50%;
+        margin-right: 12px;
+        box-shadow: 0 0 10px rgba(255, 51, 51, 0.4);
+      }
+      .t-h2 {
+        font-family: "Inter", sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+      .italic {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-weight: 400;
+      }
+
+      /* ========================================= */
+      /* 2. NAVBAR (UPDATED FOR MOBILE) */
+      /* ========================================= */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 20px 5vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        background: rgba(5, 5, 5, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 60px;
+      }
+
+      .brand-logo {
+        font-family: "Inter", sans-serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: #fff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        z-index: 1002;
+      }
+      .brand-logo span {
+        font-family: "EB Garamond", serif;
+        font-style: italic;
+        font-weight: 400;
+        color: #c91616;
+      }
+
+      /* DESKTOP LINKS */
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+      .nav-link {
+        color: #bbb;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+      .nav-link:hover {
+        color: #fff;
+      }
+
+      /* CTA BUTTON */
+      .nav-cta {
+        background: #fff;
+        color: #000;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.2s ease;
+        white-space: nowrap;
+        z-index: 1002;
+      }
+      .nav-cta:hover {
+        transform: scale(1.05);
+      }
+
+      /* HAMBURGER ICON (Hidden on Desktop) */
+      .hamburger {
+        display: none;
+        cursor: pointer;
+        flex-direction: column;
+        gap: 6px;
+        z-index: 1002;
+      }
+      .bar {
+        width: 24px;
+        height: 2px;
+        background-color: #fff;
+        transition: all 0.3s ease;
+      }
+
+      /* MOBILE MENU OVERLAY */
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(5, 5, 5, 0.98);
+        backdrop-filter: blur(15px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1001; /* Behind logo/hamburger */
+        opacity: 0;
+        pointer-events: none; /* Hidden by default */
+        transition: opacity 0.4s ease;
+      }
+      .mobile-menu.active {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .mobile-link {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        color: #fff;
+        text-decoration: none;
+        margin: 15px 0;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+      }
+
+      /* Mobile Menu Animation Stagger */
+      .mobile-menu.active .mobile-link:nth-child(1) {
+        transition-delay: 0.1s;
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .mobile-menu.active .mobile-link:nth-child(2) {
+        transition-delay: 0.2s;
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .mobile-menu.active .mobile-link:nth-child(3) {
+        transition-delay: 0.3s;
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .mobile-menu.active .mobile-link:nth-child(4) {
+        transition-delay: 0.4s;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Hamburger Active State (Turns to X) */
+      .hamburger.active .bar:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 6px);
+      }
+      .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.active .bar:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+      }
+
+      /* ========================================= */
+      /* 3. HERO SECTION */
+      /* ========================================= */
+      .hero-section {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 80px;
+        overflow: hidden;
+      }
+      #hero-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        opacity: 0.4;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 60px;
+        align-items: center;
+      }
+      .hero-headline {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3rem, 6vw, 5.5rem);
+        line-height: 1.1;
+        color: #fff;
+        margin-bottom: 30px;
+      }
+      .italic-accent {
+        font-family: "EB Garamond", serif;
+        font-style: italic;
+        color: #888;
+      }
+      .hero-sub {
+        font-size: 1.1rem;
+        color: #999;
+        max-width: 500px;
+        border-left: 1px solid #333;
+        padding-left: 20px;
+      }
+      .hero-visual {
+        position: relative;
+        height: 600px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .image-frame {
+        width: 100%;
+        height: 100%;
+        border-radius: 2px;
+        border: 1px solid #222;
+        background: #0a0a0a;
+        position: relative;
+        overflow: hidden;
+        background-image: url("MP.png"); /* Placeholder */
+        background-size: cover;
+        background-position: center;
+        opacity: 0.8;
+        mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+      }
+      .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, rgba(5, 5, 5, 0.8), transparent);
+      }
+      .hero-cta-wrapper {
+        margin-top: 40px;
+      }
+      .tech-btn-hero {
+        display: inline-flex;
+        align-items: center;
+        gap: 20px;
+        padding: 16px 32px;
+        border-radius: 100px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        color: #fff;
+        text-decoration: none;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 500;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .tech-btn-hero:hover {
+        background: #fff;
+        border-color: #fff;
+        color: #000;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+      }
+      .btn-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.4s ease;
+      }
+      .tech-btn-hero:hover .btn-icon {
+        transform: translate(3px, -3px);
+      }
+
+      /* ========================================= */
+      /* 4. CHALLENGE SECTION */
+      /* ========================================= */
+      .challenge-section {
+        background: #050505;
+        padding: 0;
+        position: relative;
+      }
+      .challenge-grid-trigger {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 80px;
+        position: relative;
+        padding-bottom: 20vh;
+      }
+      .challenge-text-col {
+        position: relative;
+        z-index: 2;
+      }
+      .text-block {
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 40px 0 40px 40px;
+        border-left: 2px solid #222;
+        position: relative;
+        opacity: 0.2;
+        transition: all 0.6s ease;
+      }
+      .text-block.active-block {
+        opacity: 1 !important;
+        border-left: 4px solid var(--accent);
+        padding-left: 50px;
+      }
+      .block-num {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        color: var(--accent);
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        display: block;
+      }
+      .text-block h3 {
+        font-family: "Inter", sans-serif;
+        font-size: clamp(2rem, 3vw, 2.5rem);
+        color: #333;
+        margin-bottom: 20px;
+        font-weight: 600;
+        letter-spacing: -1px;
+        transition: color 0.6s ease;
+      }
+      .text-block.active-block h3 {
+        color: #ffffff;
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+      }
+      .text-block p {
+        font-family: "Inter", sans-serif;
+        font-size: 1.25rem;
+        color: #333;
+        line-height: 1.7;
+        max-width: 90%;
+        font-weight: 300;
+        transition: color 0.6s ease;
+      }
+      .text-block.active-block p {
+        color: #d4d4d4;
+      }
+
+      .challenge-image-col {
+        position: relative;
+        height: 100%;
+      }
+      .pinned-image-wrapper {
+        position: sticky;
+        top: 20vh;
+        height: 500px;
+        width: 100%;
+        border-radius: 4px;
+        overflow: hidden;
+        background: #0a0a0a;
+        border: 1px solid #333;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      }
+      .image-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transform: scale(1.1);
+        transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        filter: grayscale(100%) brightness(0.4);
+      }
+      .image-slide.active {
+        opacity: 1;
+        transform: scale(1);
+        z-index: 2;
+        filter: grayscale(0%) brightness(1);
+      }
+      .image-caption {
+        position: absolute;
+        bottom: 30px;
+        left: 30px;
+        font-size: 11px;
+        color: #fff;
+        letter-spacing: 3px;
+        font-weight: 700;
+        background: #000;
+        padding: 10px 15px;
+        border: 1px solid #333;
+      }
+      .image-ui-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 10;
+        pointer-events: none;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .ui-scan-line {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: rgba(255, 50, 50, 0.5);
+        box-shadow: 0 0 10px red;
+        animation: scanDown 4s infinite linear;
+      }
+      @keyframes scanDown {
+        0% {
+          top: 0%;
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          top: 100%;
+          opacity: 0;
+        }
+      }
+
+      /* ========================================= */
+      /* 5. OPERATING MODEL */
+      /* ========================================= */
+      .operating-model-section {
+        position: relative;
+        padding: 140px 0;
+        background: #111;
+        overflow: hidden;
+      }
+      .operating-model-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        filter: grayscale(100%) contrast(1.2);
+        opacity: 0.15;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .model-header {
+        margin-bottom: 80px;
+        text-align: center;
+      }
+      .layer-cards-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+      .layer-card {
+        background: rgba(10, 10, 10, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid #222;
+        border-radius: 12px;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      .layer-card:hover {
+        background: rgba(20, 20, 20, 0.9);
+        border-color: #444;
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      }
+      .layer-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: #333;
+        transition: background 0.3s ease;
+      }
+      .layer-card:hover::before {
+        background: var(--accent);
+      }
+      .layer-num {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 2rem;
+        color: var(--accent);
+        margin-bottom: 20px;
+      }
+      .layer-title {
+        font-family: "Inter", sans-serif;
+        font-size: 1.5rem;
+        color: #fff;
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+      .layer-desc {
+        font-family: "Inter", sans-serif;
+        font-size: 1rem;
+        color: #aaa;
+        line-height: 1.6;
+        margin-bottom: 30px;
+        flex-grow: 1;
+      }
+      .layer-cta {
+        display: inline-flex;
+        align-items: center;
+        font-family: "Inter", sans-serif;
+        font-size: 0.9rem;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        padding-bottom: 5px;
+        transition: all 0.3s ease;
+      }
+      .layer-cta:hover {
+        border-bottom: 1px solid var(--accent);
+        color: var(--accent);
+      }
+
+      /* ========================================= */
+      /* 6. HORIZONTAL SCROLL */
+      /* ========================================= */
+      .h-scroll-section {
+        width: 100%;
+        height: 100vh;
+        background: #080808;
+        overflow: hidden;
+        position: relative;
+      }
+      .h-scroll-wrapper {
+        display: flex;
+        flex-wrap: nowrap;
+        height: 100%;
+        width: fit-content;
+        padding: 0 5vw;
+        align-items: center;
+      }
+      .h-progress-container {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        z-index: 10;
+      }
+      .h-progress-bar {
+        height: 100%;
+        background: var(--accent);
+        width: 0%;
+      }
+      .h-card {
+        height: 70vh;
+        flex-shrink: 0;
+        margin-right: 6vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .intro-card {
+        width: 30vw;
+        min-width: 350px;
+      }
+      .content-card {
+        width: 25vw;
+        min-width: 300px;
+        position: relative;
+      }
+      .card-inner {
+        width: 100%;
+        height: 100%;
+        border: 1px solid #222;
+        background: #0a0a0a;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease;
+      }
+      .card-inner:hover {
+        border-color: #444;
+        transform: translateY(-10px);
+      }
+      .card-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        background-size: cover;
+        background-position: center;
+        filter: grayscale(100%) brightness(0.6);
+        transition: filter 0.5s ease;
+      }
+      .card-inner:hover .card-bg {
+        filter: grayscale(0%) brightness(0.8);
+      }
+      .card-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 55%;
+        background: #0a0a0a;
+        padding: 30px;
+        border-top: 1px solid #222;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .card-num {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        color: #333;
+        font-size: 2rem;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+      }
+      .card-title {
+        font-family: "Inter", sans-serif;
+        color: #fff;
+        font-size: 1.5rem;
+        margin-top: 20px;
+        margin-bottom: 10px;
+      }
+      .card-desc {
+        font-family: "Inter", sans-serif;
+        color: #888;
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+      .card-status {
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        color: #555;
+        text-transform: uppercase;
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid #1a1a1a;
+      }
+
+      /* ========================================= */
+      /* 7. ROADMAP */
+      /* ========================================= */
+      .roadmap-section {
+        height: 300vh;
+        background: #050505;
+        position: relative;
+      }
+      .roadmap-container {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .roadmap-bg-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 15vw;
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.02);
+        z-index: 0;
+        text-transform: uppercase;
+        pointer-events: none;
+        letter-spacing: -5px;
+      }
+      .roadmap-grid-floor {
+        position: absolute;
+        bottom: -50%;
+        left: -50%;
+        width: 200%;
+        height: 100%;
+        background-image:
+          linear-gradient(
+            0deg,
+            transparent 24%,
+            rgba(255, 255, 255, 0.03) 25%,
+            rgba(255, 255, 255, 0.03) 26%,
+            transparent 27%,
+            transparent 74%,
+            rgba(255, 255, 255, 0.03) 75%,
+            rgba(255, 255, 255, 0.03) 76%,
+            transparent 77%,
+            transparent
+          ),
+          linear-gradient(
+            90deg,
+            transparent 24%,
+            rgba(255, 255, 255, 0.03) 25%,
+            rgba(255, 255, 255, 0.03) 26%,
+            transparent 27%,
+            transparent 74%,
+            rgba(255, 255, 255, 0.03) 75%,
+            rgba(255, 255, 255, 0.03) 76%,
+            transparent 77%,
+            transparent
+          );
+        background-size: 50px 50px;
+        transform: perspective(500px) rotateX(60deg);
+        z-index: 0;
+        animation: gridMove 20s linear infinite;
+      }
+      @keyframes gridMove {
+        0% {
+          transform: perspective(500px) rotateX(60deg) translateY(0);
+        }
+        100% {
+          transform: perspective(500px) rotateX(60deg) translateY(50px);
+        }
+      }
+
+      .roadmap-header {
+        position: absolute;
+        top: 100px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        z-index: 2;
+        padding: 0 20px;
+      }
+      .card-stack-wrapper {
+        position: relative;
+        width: 400px;
+        height: 500px;
+        z-index: 5;
+        max-width: 90vw;
+      }
+
+      .roadmap-card {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .card-glass {
+        width: 100%;
+        padding: 40px;
+        background: rgba(15, 15, 15, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .card-meta {
+        font-size: 10px;
+        color: var(--accent);
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+      .card-head {
+        font-family: "Inter", sans-serif;
+        font-size: 2rem;
+        color: #fff;
+        margin-bottom: 15px;
+        line-height: 1.1;
+      }
+      .card-body {
+        font-size: 1rem;
+        color: #999;
+        line-height: 1.6;
+        margin-bottom: 30px;
+      }
+
+      .tech-btn {
+        background: transparent;
+        border: 1px solid #333;
+        color: #fff;
+        padding: 12px 24px;
+        font-size: 12px;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+      }
+      .tech-btn:hover {
+        background: #fff;
+        color: #000;
+      }
+
+      /* MODAL */
+      .blueprint-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 9999;
+        display: none;
+        justify-content: center;
+        align-items: center;
+      }
+      .modal-backdrop {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+      }
+      .modal-content {
+        position: relative;
+        width: 600px;
+        max-width: 90vw;
+        background: #0a0a0a;
+        border: 1px solid #333;
+        padding: 40px;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #222;
+        padding-bottom: 15px;
+      }
+      .modal-code {
+        font-family: monospace;
+        color: #444;
+      }
+      .close-btn {
+        background: none;
+        border: none;
+        color: #fff;
+        font-size: 24px;
+        cursor: pointer;
+      }
+      .modal-line {
+        width: 50px;
+        height: 2px;
+        background: var(--accent);
+        margin-bottom: 20px;
+      }
+      .blueprint-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+          linear-gradient(#1a1a1a 1px, transparent 1px),
+          linear-gradient(90deg, #1a1a1a 1px, transparent 1px);
+        background-size: 20px 20px;
+        pointer-events: none;
+        opacity: 0.3;
+        z-index: -1;
+      }
+
+      /* ========================================= */
+      /* 8. PARTNERS SECTION */
+      /* ========================================= */
+      .partners-section {
+        padding: 140px 0;
+        background-color: #efefef;
+        color: #050505;
+        position: relative;
+      }
+      .partners-header {
+        margin-bottom: 60px;
+      }
+      .partners-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+      .partner-card {
+        background: #ffffff;
+        padding: 50px;
+        height: 350px;
+        border-radius: 6px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition:
+          transform 0.4s ease,
+          box-shadow 0.4s ease;
+        cursor: pointer;
+      }
+      .partner-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        border-color: var(--accent);
+      }
+
+      .p-title {
+        font-family: "Inter", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #000;
+        margin-bottom: 15px;
+        position: relative;
+        z-index: 2;
+      }
+      .p-desc {
+        font-family: "Inter", sans-serif;
+        font-size: 1.1rem;
+        color: #555;
+        line-height: 1.6;
+        max-width: 85%;
+        font-weight: 400;
+        position: relative;
+        z-index: 2;
+      }
+      .p-icon {
+        position: absolute;
+        bottom: -40px;
+        right: -40px;
+        width: 180px;
+        height: 180px;
+        color: #f0f0f0;
+        transform: rotate(-10deg);
+        transition: all 0.5s ease;
+        z-index: 1;
+      }
+      .partner-card:hover .p-icon {
+        bottom: -20px;
+        right: -20px;
+        color: #fff0f0;
+        transform: rotate(0deg) scale(1.1);
+      }
+      .p-arrow {
+        position: absolute;
+        bottom: 40px;
+        right: 40px;
+        font-size: 1.5rem;
+        color: var(--accent);
+        opacity: 0;
+        transform: translateX(-20px);
+        transition: all 0.3s ease;
+        z-index: 3;
+      }
+      .partner-card:hover .p-arrow {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* ========================================= */
+      /* 9. FOOTER */
+      /* ========================================= */
+      .footer-section {
+        background: #050505;
+        color: #fff;
+        padding: 100px 0 60px 0;
+        border-top: 1px solid #222;
+        position: relative;
+        z-index: 10;
+      }
+      .footer-cta-block {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 80px;
+        border-bottom: 1px solid #222;
+        margin-bottom: 60px;
+      }
+      .cta-headline {
+        font-family: "Inter", sans-serif;
+        font-size: clamp(3rem, 6vw, 5.5rem);
+        line-height: 1;
+        letter-spacing: -2px;
+        color: #fff;
+      }
+      .magnetic-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 200px;
+        height: 200px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        color: #fff;
+        text-decoration: none;
+        position: relative;
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        overflow: hidden;
+      }
+      .magnetic-btn:hover {
+        border-color: var(--accent);
+        transform: scale(1.1);
+      }
+      .btn-text {
+        z-index: 2;
+        font-size: 1.1rem;
+        font-weight: 500;
+      }
+      .btn-circle {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--accent);
+        border-radius: 50%;
+        transform: scale(0);
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 1;
+      }
+      .magnetic-btn:hover .btn-circle {
+        transform: scale(1);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 60px;
+      }
+      .f-block {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .f-logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+      }
+      .f-logo span {
+        font-family: "EB Garamond", serif;
+        font-style: italic;
+        font-weight: 400;
+        color: #666;
+      }
+      .f-mission {
+        font-size: 0.95rem;
+        color: #888;
+        line-height: 1.6;
+        max-width: 300px;
+        margin-bottom: 40px;
+      }
+      .system-status {
+        display: flex;
+        align-items: center;
+        border: 1px solid #222;
+        padding: 8px 12px;
+        border-radius: 4px;
+      }
+      .status-light {
+        width: 6px;
+        height: 6px;
+        background: #00ff00;
+        border-radius: 50%;
+        margin-right: 10px;
+        box-shadow: 0 0 8px #00ff00;
+        animation: blink 2s infinite;
+      }
+      .status-text {
+        font-size: 9px;
+        letter-spacing: 1px;
+        color: #666;
+      }
+      .f-header {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #555;
+        margin-bottom: 30px;
+      }
+      .f-links,
+      .social-links,
+      .legal-links {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .f-links a,
+      .social-links a,
+      .legal-links a,
+      .loc-text {
+        color: #aaa;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: color 0.3s;
+      }
+      .f-links a:hover,
+      .social-links a:hover {
+        color: #fff;
+        transform: translateX(5px);
+        display: inline-block;
+      }
+      .legal-links {
+        margin-top: auto;
+      }
+      .legal-links a {
+        font-size: 0.8rem;
+        color: #555;
+      }
+      .copyright {
+        margin-top: auto;
+        font-size: 0.8rem;
+        color: #444;
+      }
+
+      /* ========================================= */
+      /* 10. RESPONSIVE MEDIA QUERIES (GLOBAL) */
+      /* ========================================= */
+      @media (max-width: 900px) {
+        /* NAV */
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .nav-cta {
+          margin-right: 15px;
+          margin-left: auto;
+        } /* Push CTA to right, hamburger next to it */
+        .nav-left {
+          width: 100%;
+          justify-content: space-between;
+          gap: 0;
+        }
+        .brand-logo {
+          z-index: 1002;
+        }
+
+        /* HERO */
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .hero-visual {
+          height: 400px;
+          order: -1;
+        }
+        .hero-headline {
+          font-size: 3rem;
+        }
+
+        /* CHALLENGE */
+        .challenge-grid-trigger {
+          display: flex;
+          flex-direction: column;
+          gap: 40px;
+        }
+        .pinned-image-wrapper {
+          display: none;
+        }
+        .text-block {
+          min-height: auto;
+          opacity: 1 !important;
+          padding: 40px 20px;
+          border-left: 2px solid #333;
+          margin-bottom: 20px;
+          background: #0a0a0a;
+        }
+        .text-block.active-block {
+          border-left: 4px solid var(--accent);
+          padding-left: 20px;
+        }
+        .text-block h3 {
+          color: #fff;
+        }
+        .text-block p {
+          color: #ccc;
+        }
+
+        /* LAYERS */
+        .layer-cards-container {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        /* HORIZONTAL SCROLL (STACKED) */
+        .h-scroll-section {
+          height: auto;
+          overflow: visible;
+          padding: 80px 0;
+        }
+        .h-scroll-wrapper {
+          flex-direction: column;
+          width: 100%;
+          height: auto;
+          padding: 0 5vw;
+        }
+        .h-card {
+          width: 100%;
+          height: auto;
+          margin-right: 0;
+          margin-bottom: 60px;
+        }
+        .intro-card {
+          width: 100%;
+          min-width: auto;
+        }
+        .content-card {
+          width: 100%;
+          height: 400px;
+        }
+        .h-progress-container {
+          display: none;
+        }
+
+        /* ROADMAP */
+        .card-stack-wrapper {
+          width: 90%;
+          height: auto;
+        }
+        .roadmap-bg-text {
+          display: none;
+        }
+        .roadmap-header {
+          top: 60px;
+        }
+
+        /* PARTNERS */
+        .partners-grid {
+          grid-template-columns: 1fr;
+        }
+        .partner-card {
+          height: auto;
+          min-height: 280px;
+        }
+
+        /* FOOTER */
+        .footer-cta-block {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 40px;
+        }
+        .magnetic-btn {
+          width: 100%;
+          height: 60px;
+          border-radius: 4px;
+        }
+        .btn-circle {
+          display: none;
+        }
+        .magnetic-btn:hover {
+          background: var(--accent);
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 50px;
+        }
+        .brand-block {
+          order: 4;
+          border-top: 1px solid #222;
+          padding-top: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mobile-menu">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="#" class="mobile-link">About</a>
+      <a href="#" class="mobile-link">Platform</a>
+      <a href="#" class="mobile-link">Ventures</a>
+      <a href="#" class="mobile-link">Research</a>
+    </div>
+
+    <nav>
+      <div class="nav-left">
+        <a href="#" class="brand-logo"> ENNOVATIO<span>54</span> </a>
+        <div class="nav-links">
+          <a href="#" class="nav-link">About</a>
+          <a href="#" class="nav-link">Platform</a>
+          <a href="#" class="nav-link">Ventures</a>
+          <a href="#" class="nav-link">Research</a>
+        </div>
+      </div>
+      <a href="#" class="nav-cta">Partner With Us</a>
+
+      <div class="hamburger">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </nav>
+
+    <section class="hero-section">
+      <canvas id="hero-canvas"></canvas>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h1 class="hero-headline reveal-text">
+              Building the digital health <br />
+              foundations for <br />
+              <span class="italic-accent">resilient</span> systems.
+            </h1>
+            <p class="hero-sub reveal-text">
+              Ennovatio54 is an institutional venture studio. We identify
+              systemic fractures in African healthcare and build the digital
+              infrastructure to fix them.
+            </p>
+            <div class="hero-cta-wrapper reveal-text">
+              <a href="#challenge-section" class="tech-btn-hero">
+                <span>Explore Our Infrastructure</span>
+                <div class="btn-icon">
+                  <svg
+                    width="10"
+                    height="10"
+                    viewBox="0 0 10 10"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M1 9L9 1M9 1H2.5M9 1V7.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="hero-visual reveal-visual">
+            <div class="image-frame">
+              <div class="image-overlay"></div>
+            </div>
+            <div
+              style="
+                position: absolute;
+                bottom: 40px;
+                left: -20px;
+                background: #111;
+                border: 1px solid #333;
+                padding: 15px 25px;
+                backdrop-filter: blur(10px);
+              "
+            >
+              <div
+                style="
+                  font-size: 9px;
+                  color: #666;
+                  letter-spacing: 1px;
+                  margin-bottom: 5px;
+                "
+              >
+                ACTIVE NODES
+              </div>
+              <div
+                style="
+                  font-size: 18px;
+                  color: #fff;
+                  font-family: &quot;Inter&quot;, sans-serif;
+                "
+              >
+                Nigeria
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section challenge-section" id="challenge-section">
+      <div class="container">
+        <div style="padding: 140px 0 80px 0">
+          <div class="t-label">
+            <span class="status-dot"></span>
+            The Diagnostic
+          </div>
+          <h2 class="t-h2" style="color: #fff">
+            Why healthcare innovation <br />
+            <span class="italic" style="color: #999"
+              >fails to scale in Africa.</span
+            >
+          </h2>
+        </div>
+
+        <div class="challenge-grid-trigger">
+          <div class="challenge-text-col">
+            <div class="text-block" data-index="0">
+              <span class="block-num">01</span>
+              <h3>Fragmented Systems</h3>
+              <p>
+                Hospitals, labs, and pharmacies operate as disconnected data
+                islands. There is no "digital bridge" for a patient's history to
+                travel with them, leading to redundant testing and dangerous
+                care gaps.
+              </p>
+            </div>
+
+            <div class="text-block" data-index="1">
+              <span class="block-num">02</span>
+              <h3>Low Institutional Readiness</h3>
+              <p>
+                We cannot deploy AI into a facility running on paper notebooks.
+                The basic digital infrastructure, connectivity, and operational
+                workflows required to adopt modern tools are simply missing.
+              </p>
+            </div>
+
+            <div class="text-block" data-index="2">
+              <span class="block-num">03</span>
+              <h3>Disconnected Research</h3>
+              <p>
+                Crucial health data remains trapped in academic journals or
+                pilot project reports. Evidence is generated, but the mechanisms
+                to translate that evidence into real-world implementation do not
+                exist.
+              </p>
+            </div>
+
+            <div class="text-block" data-index="3">
+              <span class="block-num">04</span>
+              <h3>Hollow Platforms</h3>
+              <p>
+                Advanced technology requires resilient infrastructure. Rather
+                than deploying software over fragmented systems, we focus on
+                resolving the underlying supply chain and data challenges to
+                ensure sustainable scaling.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-image-col">
+            <div class="pinned-image-wrapper">
+              <div class="image-ui-overlay">
+                <div class="ui-scan-line"></div>
+              </div>
+
+              <div
+                class="image-slide active"
+                style="background-image: url(&quot;data isolated.png&quot;)"
+              >
+                <div class="image-caption"></div>
+              </div>
+              <div
+                class="image-slide"
+                style="background-image: url(&quot;ready.png&quot;)"
+              >
+                <div class="image-caption"></div>
+              </div>
+              <div
+                class="image-slide"
+                style="background-image: url(&quot;discnnect.png&quot;)"
+              >
+                <div class="image-caption"></div>
+              </div>
+              <div
+                class="image-slide"
+                style="background-image: url(&quot;hllw.png&quot;)"
+              >
+                <div class="image-caption"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="operating-model-section">
+      <div class="operating-model-bg"></div>
+      <div class="container">
+        <div class="model-header">
+          <div class="t-label">
+            <span class="status-dot"></span>
+            Our Methodology
+          </div>
+          <h2 class="t-h2 model-title">
+            The Ennovatio54 <br />
+            <span class="italic" style="color: #999"
+              >3-Layer Operating Model.</span
+            >
+          </h2>
+        </div>
+
+        <div class="layer-cards-container">
+          <div class="layer-card">
+            <div class="layer-num">01</div>
+            <h3 class="layer-title">Foundation & Enablement</h3>
+            <p class="layer-desc">
+              We prepare institutions for digital adoption. This involves
+              assessing readiness, establishing digital presence, and
+              implementing core operational workflows to build a solid base.
+            </p>
+            <a href="#" class="layer-cta"
+              >Explore <span class="cta-arrow">→</span></a
+            >
+          </div>
+
+          <div class="layer-card">
+            <div class="layer-num">02</div>
+            <h3 class="layer-title">Platforms & Systems</h3>
+            <p class="layer-desc">
+              We deploy standardized, interoperable platforms (EMR, LIMS,
+              Inventory) that connect fragmented data silos, enabling seamless
+              information flow across the healthcare ecosystem.
+            </p>
+            <a href="#" class="layer-cta"
+              >Explore <span class="cta-arrow">→</span></a
+            >
+          </div>
+
+          <div class="layer-card">
+            <div class="layer-num">03</div>
+            <h3 class="layer-title">Ventures & Scale</h3>
+            <p class="layer-desc">
+              Leveraging the data and insights from our platforms, we identify
+              systemic problems and build scalable, proprietary venture-backed
+              solutions to solve them.
+            </p>
+            <a href="#" class="layer-cta"
+              >Explore <span class="cta-arrow">→</span></a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="h-scroll-section" id="current-ops">
+      <div class="h-progress-container">
+        <div class="h-progress-bar"></div>
+      </div>
+      <div class="h-scroll-wrapper">
+        <div class="h-card intro-card">
+          <div class="intro-content">
+            <div class="t-label">
+              <span
+                class="status-dot live"
+                style="background: #4caf50; box-shadow: 0 0 10px #4caf50"
+              ></span>
+              Current Operations
+            </div>
+            <h2 class="t-h2" style="color: #fff">
+              What we are <br />
+              <span class="italic" style="color: #888">building today.</span>
+            </h2>
+            <p
+              style="
+                margin-top: 30px;
+                font-size: 1.1rem;
+                color: #aaa;
+                max-width: 400px;
+              "
+            >
+              Minimal. Real. Critical. We are strictly focused on laying the
+              groundwork before scaling.
+            </p>
+          </div>
+        </div>
+
+        <div class="h-card content-card">
+          <div class="card-inner">
+            <div
+              class="card-bg"
+              style="
+                background-image: url(&quot;https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop&quot;);
+              "
+            ></div>
+            <div class="card-content">
+              <div class="card-num">01</div>
+              <h3 class="card-title">Enablement Pilots</h3>
+              <p class="card-desc">
+                Active field operations in select facilities. We are deploying
+                small-scale digital tools to test user adoption.
+              </p>
+              <div class="card-status">
+                STATUS: <span style="color: #4caf50">LIVE DEPLOYMENT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-card content-card">
+          <div class="card-inner">
+            <div
+              class="card-bg"
+              style="
+                background-image: url(&quot;https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop&quot;);
+              "
+            ></div>
+            <div class="card-content">
+              <div class="card-num">02</div>
+              <h3 class="card-title">System Audits</h3>
+              <p class="card-desc">
+                Conducting deep-dive institutional readiness assessments. We are
+                mapping the analog gaps that must be bridged.
+              </p>
+              <div class="card-status">
+                STATUS: <span style="color: #ff9800">IN PROGRESS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-card content-card">
+          <div class="card-inner">
+            <div
+              class="card-bg"
+              style="
+                background-image: url(&quot;https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=2070&auto=format&fit=crop&quot;);
+              "
+            ></div>
+            <div class="card-content">
+              <div class="card-num">03</div>
+              <h3 class="card-title">Discovery Research</h3>
+              <p class="card-desc">
+                Evidence generation programs focused on digital health fractures
+                and data fragmentation.
+              </p>
+              <div class="card-status">
+                STATUS: <span style="color: #4caf50">DATA GATHERING</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap-section">
+      <div class="roadmap-container">
+        <div class="roadmap-bg-text">trajectory</div>
+        <div class="roadmap-grid-floor"></div>
+        <div class="roadmap-header">
+          <div class="t-label">Future State</div>
+          <h2 class="t-h2" style="color: #fff">
+            The Build <span class="italic" style="color: #888">Horizon.</span>
+          </h2>
+        </div>
+        <div class="card-stack-wrapper">
+          <div class="roadmap-card card-1">
+            <div class="card-glass">
+              <div class="card-meta">PHASE 1 // NEAR TERM</div>
+              <h3 class="card-head">Funded Enablement</h3>
+              <p class="card-body">
+                We are currently deploying donor-backed digital infrastructure
+                programs. This validates the need and secures the initial user
+                base.
+              </p>
+              <button class="tech-btn" onclick="openModal('phase1')">
+                View Schematic +
+              </button>
+            </div>
+          </div>
+          <div class="roadmap-card card-2">
+            <div class="card-glass">
+              <div class="card-meta">PHASE 2 // MID TERM</div>
+              <h3 class="card-head">Platform Deployment</h3>
+              <p class="card-body">
+                Once readiness is established, we activate the interoperability
+                layer. Standardized systems begin connecting the fragmented
+                nodes.
+              </p>
+              <button class="tech-btn" onclick="openModal('phase2')">
+                View Schematic +
+              </button>
+            </div>
+          </div>
+          <div class="roadmap-card card-3">
+            <div class="card-glass">
+              <div class="card-meta">PHASE 3 // LONG TERM</div>
+              <h3 class="card-head">Venture Spin-Outs</h3>
+              <p class="card-body">
+                Leveraging the data advantage, we incubate and spin out
+                for-profit ventures tackling specific value-chain gaps.
+              </p>
+              <button class="tech-btn" onclick="openModal('phase3')">
+                View Schematic +
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="blueprint-modal" id="roadmapModal">
+      <div class="modal-backdrop" onclick="closeModal()"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <span class="modal-code">DOC_REF_2026_X</span>
+          <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="blueprint-grid"></div>
+          <h3
+            id="modalTitle"
+            style="
+              font-family: &quot;Playfair Display&quot;, serif;
+              font-size: 2rem;
+              color: #fff;
+              margin-bottom: 20px;
+            "
+          ></h3>
+          <div class="modal-line"></div>
+          <p
+            id="modalDesc"
+            style="
+              font-family: &quot;Inter&quot;, sans-serif;
+              color: #aaa;
+              font-size: 1rem;
+              line-height: 1.8;
+            "
+          ></p>
+        </div>
+      </div>
+    </div>
+
+    <section class="partners-section">
+      <div class="container">
+        <div class="partners-header">
+          <div class="t-label">
+            <span class="status-dot"></span>
+            Our Ecosystem
+          </div>
+          <h2 class="t-h2">
+            Partners in <br />
+            <span class="italic">systemic change.</span>
+          </h2>
+        </div>
+        <div class="partners-grid">
+          <div class="partner-card">
+            <div class="p-content">
+              <h3 class="p-title">Healthcare Institutions</h3>
+              <p class="p-desc">
+                Public hospitals, teaching facilities, and private clinics
+                seeking digital transformation.
+              </p>
+            </div>
+            <div class="p-icon">
+              <svg
+                width="100%"
+                height="100%"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+              >
+                <path d="M3 21h18M5 21V7l8-4 8 4v14M8 21v-9h8v9" />
+              </svg>
+            </div>
+            <div class="p-arrow">→</div>
+          </div>
+          <div class="partner-card">
+            <div class="p-content">
+              <h3 class="p-title">Research Bodies</h3>
+              <p class="p-desc">
+                Academic centers and clinical research organizations requiring
+                data integrity.
+              </p>
+            </div>
+            <div class="p-icon">
+              <svg
+                width="100%"
+                height="100%"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <path d="M11 8v6M8 11h6" />
+              </svg>
+            </div>
+            <div class="p-arrow">→</div>
+          </div>
+          <div class="partner-card">
+            <div class="p-content">
+              <h3 class="p-title">Funders & Partners</h3>
+              <p class="p-desc">
+                Development agencies and impact investors focused on health
+                infrastructure.
+              </p>
+            </div>
+            <div class="p-icon">
+              <svg
+                width="100%"
+                height="100%"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <path
+                  d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                ></path>
+              </svg>
+            </div>
+            <div class="p-arrow">→</div>
+          </div>
+          <div class="partner-card">
+            <div class="p-content">
+              <h3 class="p-title">Tech Collaborators</h3>
+              <p class="p-desc">
+                Deep-tech firms and hardware providers building the physical
+                layer.
+              </p>
+            </div>
+            <div class="p-icon">
+              <svg
+                width="100%"
+                height="100%"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+              >
+                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <line x1="9" y1="1" x2="9" y2="4"></line>
+                <line x1="15" y1="1" x2="15" y2="4"></line>
+                <line x1="9" y1="20" x2="9" y2="23"></line>
+                <line x1="15" y1="20" x2="15" y2="23"></line>
+              </svg>
+            </div>
+            <div class="p-arrow">→</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-section">
+      <div class="container">
+        <div class="footer-cta-block">
+          <div class="cta-content">
+            <h2 class="cta-headline">
+              Ready to build the <br />
+              <span class="italic" style="color: #888">infrastructure?</span>
+            </h2>
+          </div>
+          <div class="cta-action">
+            <a href="#" class="magnetic-btn">
+              <span class="btn-text">Partner With Us</span>
+              <div class="btn-circle"></div>
+            </a>
+          </div>
+        </div>
+        <div class="footer-grid">
+          <div class="f-block brand-block">
+            <h3 class="f-logo">ENNOVATIO<span>54</span></h3>
+            <p class="f-mission">
+              The institutional venture studio building the digital rails for
+              African healthcare.
+            </p>
+            <div class="system-status">
+              <span class="status-light"></span>
+              <span class="status-text">ALL SYSTEMS OPERATIONAL</span>
+            </div>
+          </div>
+          <div class="f-block nav-block">
+            <h4 class="f-header">Sitemap</h4>
+            <ul class="f-links">
+              <li><a href="#">The Mission</a></li>
+              <li><a href="#">Our Operating Model</a></li>
+              <li><a href="#">Venture Portfolio</a></li>
+              <li><a href="#">Intelligence Reports</a></li>
+            </ul>
+          </div>
+          <div class="f-block connect-block">
+            <h4 class="f-header">Connect</h4>
+            <div class="social-links">
+              <a href="#">LinkedIn ↗</a>
+              <a href="#">Twitter / X ↗</a>
+              <a href="#">Instagram ↗</a>
+            </div>
+          </div>
+          <div class="f-block loc-block">
+            <h4 class="f-header">Coordinates</h4>
+            <p class="loc-text">
+              Lagos, Nigeria<br />
+              Ibadan, Oyo State<br /><br />
+              <a
+                href="mailto:hello@ennovatio54.com"
+                style="color: #fff; text-decoration: none"
+                >hello@ennovatio54.com</a
+              >
+            </p>
+            <div class="copyright">© 2026 Ennovatio54 Inc.</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", (event) => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // ------------------------------------------------
+        // 1. HERO ANIMATIONS (Fixed: Only running once)
+        // ------------------------------------------------
+        const tl = gsap.timeline();
+
+        tl.from(".reveal-text", {
+          y: 50,
+          opacity: 0,
+          duration: 1.5,
+          stagger: 0.2,
+          ease: "power3.out",
+          delay: 0.2,
+        }).from(
+          ".reveal-visual",
+          {
+            x: 50,
+            opacity: 0,
+            duration: 1.5,
+            ease: "power3.out",
+          },
+          "-=1.2",
+        ); // Overlap slightly
+
+        // ------------------------------------------------
+        // 2. SCROLL ANIMATIONS (Challenge, Layers, Roadmap)
+        // ------------------------------------------------
+
+        // Challenge Section (Text Light Up)
+        const textBlocks = gsap.utils.toArray(".text-block");
+        const imageSlides = gsap.utils.toArray(".image-slide");
+
+        textBlocks.forEach((block, i) => {
+          ScrollTrigger.create({
+            trigger: block,
+            start: "top 60%",
+            end: "bottom 60%",
+            onEnter: () => setActive(i),
+            onEnterBack: () => setActive(i),
+          });
+        });
+
+        function setActive(index) {
+          textBlocks.forEach((b) => b.classList.remove("active-block"));
+          textBlocks[index].classList.add("active-block");
+
+          // Image Swap Logic
+          imageSlides.forEach((slide, i) => {
+            if (i === index) {
+              slide.classList.add("active");
+            } else {
+              slide.classList.remove("active");
+            }
+          });
+        }
+        // Initialize first block
+        setActive(0);
+
+        // Layers Section
+        gsap.from(".model-header", {
+          scrollTrigger: {
+            trigger: ".operating-model-section",
+            start: "top 80%",
+          },
+          y: 50,
+          opacity: 0,
+          duration: 1,
+          ease: "power3.out",
+        });
+        gsap.to(".layer-card", {
+          scrollTrigger: {
+            trigger: ".layer-cards-container",
+            start: "top 75%",
+          },
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.2,
+          ease: "power3.out",
+        });
+
+        // Horizontal Scroll (Desktop Only)
+        let mm = gsap.matchMedia();
+        mm.add("(min-width: 900px)", () => {
+          let container = document.querySelector(".h-scroll-section");
+          let wrapper = document.querySelector(".h-scroll-wrapper");
+          if (container && wrapper) {
+            let scrollAmount = wrapper.offsetWidth - window.innerWidth;
+            gsap.to(wrapper, {
+              x: -scrollAmount,
+              ease: "none",
+              scrollTrigger: {
+                trigger: container,
+                pin: true,
+                scrub: 1,
+                start: "top top",
+                end: () => "+=" + wrapper.offsetWidth,
+                onUpdate: (self) => {
+                  gsap.to(".h-progress-bar", {
+                    width: self.progress * 100 + "%",
+                    duration: 0.1,
+                  });
+                },
+              },
+            });
+          }
+        });
+
+        // Roadmap Section
+        mm.add("(min-width: 900px)", () => {
+          let tlRoadmap = gsap.timeline({
+            scrollTrigger: {
+              trigger: ".roadmap-section",
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 1,
+            },
+          });
+          gsap.set(".card-2", { scale: 0.8, opacity: 0, y: 50 });
+          gsap.set(".card-3", { scale: 0.8, opacity: 0, y: 50 });
+          tlRoadmap
+            .to(".card-1", {
+              scale: 1.1,
+              opacity: 0,
+              filter: "blur(10px)",
+              duration: 1,
+            })
+            .to(".card-2", { scale: 1, opacity: 1, y: 0, duration: 1 }, "-=0.5")
+            .to(".card-2", {
+              scale: 1.1,
+              opacity: 0,
+              filter: "blur(10px)",
+              duration: 1,
+            })
+            .to(
+              ".card-3",
+              { scale: 1, opacity: 1, y: 0, duration: 1 },
+              "-=0.5",
+            );
+        });
+
+        // Partners & Footer
+        gsap.from(".partners-section", {
+          scrollTrigger: { trigger: ".partners-section", start: "top 80%" },
+          opacity: 0,
+          duration: 1,
+          ease: "power2.out",
+        });
+        gsap.from(".footer-section", {
+          scrollTrigger: { trigger: ".footer-section", start: "top 90%" },
+          y: 50,
+          opacity: 0,
+          duration: 1,
+          ease: "power2.out",
+        });
+
+        // ------------------------------------------------
+        // 3. CANVAS BACKGROUND (Fixed: Missing 'Connect' Function)
+        // ------------------------------------------------
+        const canvas = document.getElementById("hero-canvas");
+        if (canvas) {
+          const ctx = canvas.getContext("2d");
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          let particlesArray;
+
+          window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+          });
+
+          const mouse = { x: null, y: null, radius: 150 };
+          window.addEventListener("mousemove", (event) => {
+            mouse.x = event.x;
+            mouse.y = event.y;
+          });
+
+          class Particle {
+            constructor(x, y, dirX, dirY, size) {
+              this.x = x;
+              this.y = y;
+              this.dirX = dirX;
+              this.dirY = dirY;
+              this.size = size;
+            }
+            draw() {
+              ctx.beginPath();
+              ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(255, 255, 255, 0.8)"; // Slightly transparent dots
+              ctx.fill();
+            }
+            update() {
+              if (this.x > canvas.width || this.x < 0) this.dirX = -this.dirX;
+              if (this.y > canvas.height || this.y < 0) this.dirY = -this.dirY;
+
+              // Mouse Interaction
+              let dx = mouse.x - this.x;
+              let dy = mouse.y - this.y;
+              let distance = Math.sqrt(dx * dx + dy * dy);
+              if (distance < mouse.radius + this.size) {
+                if (mouse.x < this.x && this.x < canvas.width - this.size * 10)
+                  this.x += 10;
+                if (mouse.x > this.x && this.x > this.size * 10) this.x -= 10;
+                if (mouse.y < this.y && this.y < canvas.height - this.size * 10)
+                  this.y += 10;
+                if (mouse.y > this.y && this.y > this.size * 10) this.y -= 10;
+              }
+
+              this.x += this.dirX;
+              this.y += this.dirY;
+              this.draw();
+            }
+          }
+
+          function init() {
+            particlesArray = [];
+            let n = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < n; i++) {
+              let size = Math.random() * 2 + 1;
+              let x = Math.random() * (innerWidth - size * 2) + size;
+              let y = Math.random() * (innerHeight - size * 2) + size;
+              let dirX = Math.random() * 0.4 - 0.2;
+              let dirY = Math.random() * 0.4 - 0.2;
+              particlesArray.push(new Particle(x, y, dirX, dirY, size));
+            }
+          }
+
+          // The Missing Connect Function (Re-added)
+          function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+              for (let b = a; b < particlesArray.length; b++) {
+                let distance =
+                  (particlesArray[a].x - particlesArray[b].x) *
+                    (particlesArray[a].x - particlesArray[b].x) +
+                  (particlesArray[a].y - particlesArray[b].y) *
+                    (particlesArray[a].y - particlesArray[b].y);
+
+                if (distance < (canvas.width / 7) * (canvas.height / 7)) {
+                  opacityValue = 1 - distance / 20000;
+                  ctx.strokeStyle = "rgba(255, 255, 255," + opacityValue + ")";
+                  ctx.lineWidth = 0.5;
+                  ctx.beginPath();
+                  ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                  ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                  ctx.stroke();
+                }
+              }
+            }
+          }
+
+          function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            for (let i = 0; i < particlesArray.length; i++) {
+              particlesArray[i].update();
+            }
+            connect(); // Now calling the re-added function
+          }
+          init();
+          animate();
+        }
+      });
+
+      // ------------------------------------------------
+      // 4. MOBILE MENU LOGIC
+      // ------------------------------------------------
+      const hamburger = document.querySelector(".hamburger");
+      const mobileMenu = document.querySelector(".mobile-menu");
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+
+      if (hamburger) {
+        hamburger.addEventListener("click", () => {
+          hamburger.classList.toggle("active");
+          mobileMenu.classList.toggle("active");
+        });
+
+        mobileLinks.forEach((n) =>
+          n.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            mobileMenu.classList.remove("active");
+          }),
+        );
+      }
+
+      // ------------------------------------------------
+      // 5. MODAL LOGIC
+      // ------------------------------------------------
+      const modalContent = {
+        phase1: {
+          title: "Enablement Programs",
+          desc: "This phase focuses on non-commercial validation. By utilizing grant funding, we remove the barrier to entry for hospitals.",
+        },
+        phase2: {
+          title: "Platform Deployment",
+          desc: "The pivot to interoperability. We introduce the Ennovatio54 Middleware to connect isolated nodes.",
+        },
+        phase3: {
+          title: "Venture Spin-Outs",
+          desc: "The scale phase. We analyze the aggregated data to identify high-value commercial opportunities and build independent startups.",
+        },
+      };
+
+      function openModal(phase) {
+        const modal = document.getElementById("roadmapModal");
+        const title = document.getElementById("modalTitle");
+        const desc = document.getElementById("modalDesc");
+        const contentBox = modal.querySelector(".modal-content");
+        title.innerText = modalContent[phase].title;
+        desc.innerText = modalContent[phase].desc;
+        modal.style.display = "flex";
+        gsap.to(contentBox, {
+          opacity: 1,
+          scale: 1,
+          duration: 0.3,
+          ease: "power2.out",
+        });
+      }
+
+      function closeModal() {
+        const modal = document.getElementById("roadmapModal");
+        const contentBox = modal.querySelector(".modal-content");
+        gsap.to(contentBox, {
+          opacity: 0,
+          scale: 0.95,
+          duration: 0.2,
+          onComplete: () => {
+            modal.style.display = "none";
+          },
+        });
+      }
+    </script>
+  </body>
+</html>
